@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+   <html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      <link rel="stylesheet" href={% static "./search.css" %}>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+      <title>Search</title>
+   </head>
+   <body>
+      <header class="header" id="header">
+         <nav class="nav containerbox">
+            <a href={% url "main" %} class="nav__logo title">Quizio</a>
+            {% if request.user.is_authenticated %}{{request.user}}{% endif %}
+            
+
+            <!-- <div class="nav__menu" id="nav-menu">
+               <ul class="nav__list">
+                
+
+                  <li class="nav__item">
+                     <a href="#" class="nav__link"></a>
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="#" class="nav__link"></a>
+                  </li>
+               <div class="nav__close" id="nav-close">
+                <i class="ri-close-line"></i>
+             </div>
+          </div> -->
+         <div class="search">
+            <form class="search" action={% url "search_q" %} method="get">
+            <input type="search" name="q" placeholder="Search Quiz..">
+            <button type="submit">Search!</button>
+        </form>
+        </div>
+
+          <div class="nav__actions">
+
+            {% if request.user.is_authenticated %}
+            <li class="nav__item signout">
+               <a href={% url "signout" %} class="nav__link">Signout</a>
+            </li>
+            {% else %}
+            <a href={% url "signin" %}> <i class="ri-user-line nav__login" id="login-btn"></i></a>
+            {% endif %}
+             <div class="nav__toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+             </div>
+          </div>
+       </nav>
+    </header>
+
+    <div class="items">
+        <ul>
+            {% if quiz %}
+            {% for q in quiz  %}
+            <li>
+{{q.title}}
+            </li>
+            {% endfor %}
+            {% else %}
+            <h1>No Search Results Found!</h1>
+            {% endif %}
+        </ul>
+    </div>
+   </body>
+   </html>

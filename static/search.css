@@ -1,0 +1,31 @@
+@import url(nav.css);
+@import url(base.css);
+
+.nav{
+    justify-content: space-between;
+}
+.search input{
+    padding: 10px 15px;
+    width: 400px ;
+    border-radius: 6px;
+    border: 2px solid black;
+    /* max-width: 750px;
+    width: 100%;  */
+}
+.search input::placeholder{
+    font-size: 20px;
+}
+@media (width < 820px)  {
+    .search input{
+        width: 200px;
+        padding: 8px 13px;
+    }
+    .search input::placeholder{
+        font-size: 16px;
+    }
+    
+}
+.items{
+    margin-top: 200px;
+    
+}

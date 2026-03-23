@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+   <html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      <link rel="stylesheet" href={% static "./main.css" %}>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+      <title>Quizio</title>
+   </head>
+   <body>
+      {% block nav %}
+      <header class="header" id="header">
+         <nav class="nav containerbox">
+            <a href={% url "main" %} class="nav__logo title">Quizio</a>
+            {% if request.user.is_authenticated %}{{request.user}}{% endif %}
+            
+
+            <div class="nav__menu" id="nav-menu">
+               <ul class="nav__list">
+                
+
+                  <li class="nav__item">
+                     {% if request.user.is_authenticated %}
+                     <a href={% url "quizz" id=3 %} class="nav__link">HTML Quiz</a>
+                     {% else %}
+                     <a onclick='showLoginPrompt()'class="nav__link" href="#">HTML Quiz</a>
+
+                     {% endif %}
+                  </li>
+
+                  <li class="nav__item">
+                     {% if request.user.is_authenticated %}
+                     <a href={% url "quizz" id=1 %} class="nav__link">Py_quiz</a>
+                     {% else %}
+                     <a onclick='showLoginPrompt()'class="nav__link" href="#">Py_quiz</a>
+
+                     {% endif %}
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="#" class="nav__link">About Us</a>
+                  </li>
+
+               <div class="nav__close" id="nav-close">
+                <i class="ri-close-line"></i>
+             </div>
+          </div>
+
+          <div class="nav__actions">
+            <a href={% url "search" %}> <i class="ri-search-line nav__search" id="search-btn"></i></a>
+            {% if request.user.is_authenticated %}
+            <li class="nav__item signout">
+               <a href={% url "signout" %} class="nav__link">Signout</a>
+            </li>
+            {% else %}
+            <a href={% url "signin" %}> <i class="ri-user-line nav__login" id="login-btn"></i></a>
+            {% endif %}
+             <div class="nav__toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+             </div>
+          </div>
+       </nav>
+    </header>{% endblock %}
+    {% if messages %}
+    {% for message in messages  %}
+    <section class="message">
+      <p>{{message}}</p>
+      <button onclick="delCard(this)">X</button>
+    </section>
+    {% endfor %}
+    {% endif %}
+    <main class="main">
+       {% for q in quiz  %}
+       {% if request.user.is_authenticated %}
+        <div class="front">
+            <img src={{q.image.url}} alt="">
+            <h2>
+               <a href="{% url "quizz" q.id %}">  {{q.title}}</a></h2>
+        </div>
+        {% else %}
+        <div class="front">
+         <img src={{q.image.url}}alt="">
+         <h2>
+            <a onclick="showLoginPrompt()">  {{q.title}}</a></h2>
+     </div>
+        {% endif %}
+        {% endfor %}
+        <h1 class="heading">Our Best Quizzes</h1>
+        <div class="quizbox">
+         {% for q in b_quizes  %}
+         {% if request.user.is_authenticated %}
+            <div>
+                  <img src={{q.image.url}} alt="">
+                  <h1><a href="{% url "quizz" q.id %}">{{q.title}}</a></h1>
+            </div>
+            {% else %}
+            <div>
+               <img src={% static "./media/download.png" %} alt="">
+               <h1><a onclick="showLoginPrompt()">{{q.title}}</a></h1>
+         </div>
+            {% endif %}
+            {% endfor %}
+         </div>
+        </main>
+        <section class="ft"> 
+            <footer class="top">
+              <!-- <img src="logo.svg" /> -->
+              <div class="links">
+                <div>
+                  <h2>Platform</h2>
+                  <a href="{% url "signin" %}">Login</a>
+                  <a href="{% url "signin" %}">Register</a>
+                  <a href="#">Feature List</a>
+                </div>
+                <div>
+                  <h2>Cloud</h2>
+                  <a href="{% url "quizz" id=1 %}">Quiz_1</a>
+                  <a href="{% url "quizz" id=2 %}">Quiz_2</a>
+                  <a href="{% url "quizz" id=3 %}">Quiz_3</a>
+                </div>
+              </div>
+            </footer>
+            <footer class="bottom">
+              <div class="legal">
+                <span> © 2023 All rights reserved </span>
+                <a> License </a>
+                <a> Terms </a>
+                <a> Privacy </a>
+              </div>
+              <div class="links">
+                <a class="fa-brands fa-github"></a>
+                <a class="fa-brands fa-linkedin"></a>
+                <a class="fa-brands fa-docker"></a>
+              </div>
+            </footer>
+          </section>
+</body>
+</html>
+<script>
+   const navMenu = document.getElementById('nav-menu'),
+      navToggle = document.getElementById('nav-toggle'),
+      navClose = document.getElementById('nav-close')
+navToggle.addEventListener('click', () =>{
+   navMenu.classList.add('show-menu')
+})
+navClose.addEventListener('click', () =>{
+   navMenu.classList.remove('show-menu')
+})
+   function delCard(btn){
+      btn.parentElement.remove()
+  }
+  function showLoginPrompt() {
+            alert("Please login to access the quiz."); 
+  }
+</script>
